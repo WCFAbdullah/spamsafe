@@ -205,4 +205,4 @@ For support and questions:
 - URL and email analysis capabilities
 - Basic threat detection
 - User management system
-- Reporting functionality 
+- Reporting functionality # spamsafe
