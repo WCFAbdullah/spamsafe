@@ -1774,6 +1774,231 @@ class AnalysisService {
       throw error;
     }
   }
+
+  // Heuristic analysis for Chrome extension
+  async performHeuristicAnalysis(url, filename) {
+    try {
+      console.log(`🔍 Performing heuristic analysis for: ${url}`);
+
+      const urlLower = url.toLowerCase();
+      const filenameLower = (filename || "").toLowerCase();
+
+      let riskScore = 0;
+      const warnings = [];
+
+      // Check for suspicious patterns in filename
+      const suspiciousPatterns = [
+        "invoice",
+        "payment",
+        "urgent",
+        "immediate",
+        "action required",
+        "suspended",
+        "locked",
+        "verify",
+        "confirm",
+        "update",
+        "statement",
+        "receipt",
+        "bill",
+        "overdue",
+        "final notice",
+        "malicious",
+      ];
+
+      suspiciousPatterns.forEach((pattern) => {
+        if (filenameLower.includes(pattern)) {
+          riskScore += 10;
+          warnings.push(`Suspicious filename pattern: "${pattern}"`);
+        }
+      });
+
+      // Check for suspicious domains
+      const suspiciousDomains = ["bit.ly", "tinyurl.com", "short.link", "t.co"];
+      suspiciousDomains.forEach((domain) => {
+        if (urlLower.includes(domain)) {
+          riskScore += 15;
+          warnings.push(`Suspicious domain: "${domain}"`);
+        }
+      });
+
+      // Check for very long URLs (potential obfuscation)
+      if (url.length > 200) {
+        riskScore += 5;
+        warnings.push("Unusually long URL");
+      }
+
+      // Check for multiple redirects
+      if (urlLower.includes("redirect") || urlLower.includes("go.php")) {
+        riskScore += 10;
+        warnings.push("Potential redirect URL");
+      }
+
+      // Check for suspicious file extensions in URL
+      const suspiciousExtensions = [".exe", ".scr", ".bat", ".cmd"];
+      suspiciousExtensions.forEach((ext) => {
+        if (urlLower.includes(ext)) {
+          riskScore += 20;
+          warnings.push(`Suspicious file extension in URL: "${ext}"`);
+        }
+      });
+
+      const result = {
+        isMalicious: riskScore > 30,
+        riskScore: Math.min(riskScore, 100),
+        warnings: warnings,
+        method: "heuristic",
+        timestamp: new Date().toISOString(),
+        url: url,
+        filename: filename,
+      };
+
+      console.log(`📊 Heuristic analysis result:`, result);
+      return result;
+    } catch (error) {
+      console.error("Error in heuristic analysis:", error);
+      throw error;
+    }
+  }
+
+  // Enhanced heuristic analysis for Chrome extension blob URLs
+  async performEnhancedHeuristicAnalysis(url, filename) {
+    try {
+      console.log(`🔍 Performing enhanced heuristic analysis for: ${url}`);
+
+      const urlLower = url.toLowerCase();
+      const filenameLower = (filename || "").toLowerCase();
+
+      let riskScore = 0;
+      const warnings = [];
+
+      // Enhanced suspicious patterns for malicious PDFs
+      const suspiciousPatterns = [
+        "invoice",
+        "payment",
+        "urgent",
+        "immediate",
+        "action required",
+        "suspended",
+        "locked",
+        "verify",
+        "confirm",
+        "update",
+        "statement",
+        "receipt",
+        "bill",
+        "overdue",
+        "final notice",
+        "malicious",
+        "virus",
+        "trojan",
+        "malware",
+        "phishing",
+        "scam",
+        "fraud",
+        "crypto",
+        "bitcoin",
+        "payment",
+        "invoice",
+        "urgent",
+      ];
+
+      suspiciousPatterns.forEach((pattern) => {
+        if (filenameLower.includes(pattern)) {
+          riskScore += 15; // Higher score for enhanced analysis
+          warnings.push(`Suspicious filename pattern: "${pattern}"`);
+        }
+      });
+
+      // Check for suspicious domains
+      const suspiciousDomains = [
+        "bit.ly",
+        "tinyurl.com",
+        "short.link",
+        "t.co",
+        "goo.gl",
+      ];
+      suspiciousDomains.forEach((domain) => {
+        if (urlLower.includes(domain)) {
+          riskScore += 20; // Higher score for URL shorteners
+          warnings.push(`Suspicious domain: "${domain}"`);
+        }
+      });
+
+      // Check for very long URLs (potential obfuscation)
+      if (url.length > 200) {
+        riskScore += 10;
+        warnings.push("Unusually long URL");
+      }
+
+      // Check for multiple redirects
+      if (urlLower.includes("redirect") || urlLower.includes("go.php")) {
+        riskScore += 15;
+        warnings.push("Potential redirect URL");
+      }
+
+      // Check for suspicious file extensions in URL
+      const suspiciousExtensions = [
+        ".exe",
+        ".scr",
+        ".bat",
+        ".cmd",
+        ".js",
+        ".vbs",
+      ];
+      suspiciousExtensions.forEach((ext) => {
+        if (urlLower.includes(ext)) {
+          riskScore += 25; // Higher score for executable extensions
+          warnings.push(`Suspicious file extension in URL: "${ext}"`);
+        }
+      });
+
+      // Special check for GitHub blob URLs with suspicious patterns
+      if (url.includes("blob:") && url.includes("github.com")) {
+        // GitHub blob URLs are often used for malicious file distribution
+        riskScore += 5;
+        warnings.push("GitHub blob URL detected");
+
+        // Check if the filename suggests it's a malicious PDF
+        if (
+          filenameLower.includes("malicious") ||
+          filenameLower.includes("virus") ||
+          filenameLower.includes("trojan") ||
+          filenameLower.includes("malware")
+        ) {
+          riskScore += 50; // Much higher score for obvious malicious filenames
+          warnings.push("Filename suggests malicious content");
+        }
+      }
+
+      // Check for common malicious PDF characteristics
+      if (filenameLower.includes("invoice") && filenameLower.includes("pdf")) {
+        riskScore += 20;
+        warnings.push("Suspicious invoice PDF pattern");
+      }
+
+      if (filenameLower.includes("payment") && filenameLower.includes("pdf")) {
+        riskScore += 20;
+        warnings.push("Suspicious payment PDF pattern");
+      }
+
+      const result = {
+        isMalicious: riskScore > 25, // Lower threshold for enhanced analysis
+        riskScore: Math.min(riskScore, 100),
+        warnings: warnings,
+        method: "enhanced_heuristic",
+        timestamp: new Date().toISOString(),
+        url: url,
+        filename: filename,
+      };
+
+      console.log(`📊 Enhanced heuristic analysis result:`, result);
+      return result;
+    } catch (error) {
+      console.error("Error in enhanced heuristic analysis:", error);
+      throw error;
+    }
+  }
 }
 
 module.exports = new AnalysisService();

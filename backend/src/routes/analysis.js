@@ -6,6 +6,10 @@ const { authenticateToken } = require("../middleware/auth");
 // Public routes (no authentication required)
 router.get("/supported-types", analysisController.getSupportedFileTypes);
 
+// Public analysis endpoints for Chrome extension
+router.post("/scan-pdf", analysisController.scanPDF);
+router.post("/scan-file", analysisController.scanFileForExtension);
+
 // Apply authentication middleware to all other routes
 router.use(authenticateToken);
 

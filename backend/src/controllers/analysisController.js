@@ -300,6 +300,217 @@ class AnalysisController {
       });
     }
   }
+
+  // Public endpoint for Chrome extension PDF scanning
+  async scanPDF(req, res) {
+    try {
+      const { url, filename, analysisType = "url_analysis" } = req.body;
+
+      if (!url) {
+        return res.status(400).json({
+          success: false,
+          error: "URL is required",
+          message: "Please provide a URL to scan",
+        });
+      }
+
+      console.log(`🔍 Chrome extension scanning: ${url}`);
+
+      // For blob URLs from GitHub, we need to use a different approach
+      if (
+        url.includes("blob:") &&
+        (url.includes("github.com") || url.includes("github"))
+      ) {
+        // For GitHub blob URLs, we'll use enhanced heuristic analysis
+        // that includes more sophisticated pattern matching
+        const result = await analysisService.performEnhancedHeuristicAnalysis(
+          url,
+          filename
+        );
+
+        res.json({
+          success: true,
+          data: result,
+          method: "enhanced_heuristic",
+          timestamp: new Date().toISOString(),
+        });
+      } else {
+        // For regular URLs, try to use full analysis if possible
+        try {
+          const result = await analysisService.analyzeUrl(url);
+          res.json({
+            success: true,
+            data: {
+              isMalicious: result.threat_type !== null,
+              riskScore: result.confidence_score || 0,
+              warnings: result.threat_type
+                ? [`Threat detected: ${result.threat_type}`]
+                : [],
+              method: "full_analysis",
+              timestamp: new Date().toISOString(),
+            },
+            timestamp: new Date().toISOString(),
+          });
+        } catch (error) {
+          console.log(
+            "Full analysis failed, falling back to heuristic:",
+            error.message
+          );
+          // Fallback to heuristic analysis
+          const result = await analysisService.performHeuristicAnalysis(
+            url,
+            filename
+          );
+          res.json({
+            success: true,
+            data: result,
+            method: "heuristic_fallback",
+            timestamp: new Date().toISOString(),
+          });
+        }
+      }
+    } catch (error) {
+      console.error("Error in scanPDF:", error);
+      res.status(500).json({
+        success: false,
+        error: "Internal server error",
+        message: "Failed to scan PDF",
+      });
+    }
+  }
+
+  // Public endpoint for Chrome extension file scanning (no auth required)
+  async scanFileForExtension(req, res) {
+    try {
+      // Use multer middleware for file upload
+      upload.single("file")(req, res, async (err) => {
+        if (err) {
+          return res.status(400).json({
+            success: false,
+            message: err.message || "File upload failed",
+          });
+        }
+
+        if (!req.file) {
+          return res.status(400).json({
+            success: false,
+            message: "No file provided",
+          });
+        }
+
+        const fileData = req.file;
+        console.log(`🔍 Chrome extension file scanning: ${fileData.originalname}`);
+
+        // Validate file
+        if (!fileData.originalname || !fileData.filename || !fileData.path) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid file data",
+          });
+        }
+
+        try {
+          // Start comprehensive file analysis
+          const result = await analysisService.createAnalysis(fileData, null); // No user ID for extension
+
+          // Wait for analysis to complete (with timeout)
+          const analysisId = result.analysis.id;
+          let analysisComplete = false;
+          let attempts = 0;
+          const maxAttempts = 30; // 5 minutes max
+
+          while (!analysisComplete && attempts < maxAttempts) {
+            await new Promise(resolve => setTimeout(resolve, 10000)); // Wait 10 seconds
+            
+            try {
+              const analysis = await analysisService.getAnalysisById(analysisId, null);
+              if (analysis.status === "Completed" || analysis.status === "Failed") {
+                analysisComplete = true;
+                
+                // Determine if file is malicious based on analysis results
+                const isMalicious = analysis.threat_type && 
+                  (analysis.threat_type.includes("Malware") || 
+                   analysis.threat_type.includes("High Risk") ||
+                   analysis.threat_type.includes("Critical") ||
+                   analysis.severity === "Critical" ||
+                   analysis.severity === "High");
+
+                const riskScore = analysis.confidence_score || 0;
+                const warnings = [];
+
+                // Add warnings based on analysis results
+                if (analysis.static_analysis?.content_analysis?.suspicious_keywords) {
+                  warnings.push(...analysis.static_analysis.content_analysis.suspicious_keywords.map(k => `Suspicious keyword: ${k}`));
+                }
+
+                if (analysis.api_results?.virusTotal && !analysis.api_results.virusTotal.error) {
+                  const vtResult = analysis.api_results.virusTotal;
+                  if (vtResult.data?.attributes?.last_analysis_stats) {
+                    const stats = vtResult.data.attributes.last_analysis_stats;
+                    const positiveCount = stats.malicious + stats.suspicious;
+                    const totalCount = stats.malicious + stats.suspicious + stats.undetected + stats.harmless;
+                    if (positiveCount > 0) {
+                      warnings.push(`VirusTotal: ${positiveCount}/${totalCount} engines detected threats`);
+                    }
+                  }
+                }
+
+                res.json({
+                  success: true,
+                  data: {
+                    isMalicious: isMalicious,
+                    riskScore: riskScore,
+                    warnings: warnings,
+                    method: "comprehensive_file_analysis",
+                    timestamp: new Date().toISOString(),
+                    analysisId: analysisId,
+                    threatType: analysis.threat_type,
+                    severity: analysis.severity,
+                    cached: result.cached
+                  },
+                  timestamp: new Date().toISOString(),
+                });
+                return;
+              }
+            } catch (checkError) {
+              console.log(`Analysis check attempt ${attempts + 1} failed:`, checkError.message);
+            }
+            
+            attempts++;
+          }
+
+          // Timeout - return partial results
+          res.json({
+            success: true,
+            data: {
+              isMalicious: false,
+              riskScore: 0,
+              warnings: ["Analysis timeout - file allowed with caution"],
+              method: "timeout",
+              timestamp: new Date().toISOString(),
+              analysisId: analysisId,
+            },
+            timestamp: new Date().toISOString(),
+          });
+
+        } catch (error) {
+          console.error("Error in file analysis:", error);
+          res.status(500).json({
+            success: false,
+            error: "File analysis failed",
+            message: error.message,
+          });
+        }
+      });
+    } catch (error) {
+      console.error("Error in scanFileForExtension:", error);
+      res.status(500).json({
+        success: false,
+        error: "Internal server error",
+        message: "Failed to scan file",
+      });
+    }
+  }
 }
 
 module.exports = new AnalysisController();

@@ -1,0 +1,14 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="#667eea" stroke="#5a6fd8" stroke-width="4"/>
+  
+  <!-- Shield icon -->
+  <path d="M64 20 L90 35 L90 65 C90 80 80 90 64 95 C48 90 38 80 38 65 L38 35 Z" fill="white" stroke="#667eea" stroke-width="2"/>
+  
+  <!-- Checkmark -->
+  <path d="M55 65 L60 70 L75 55" stroke="#4caf50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- PDF text -->
+  <text x="64" y="110" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">PDF</text>
+</svg>
+

@@ -1,0 +1,31 @@
+{
+  "name": "spamsafe-pdf-scanner",
+  "version": "1.0.0",
+  "description": "Chrome extension that scans PDF downloads for malicious content",
+  "main": "background.js",
+  "scripts": {
+    "build": "echo 'No build process needed for Chrome extension'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linting configured'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "pdf-scanner",
+    "malware-detection",
+    "security",
+    "spamsafe"
+  ],
+  "author": "SpamSafe Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spamsafe/chrome-extension"
+  },
+  "bugs": {
+    "url": "https://github.com/spamsafe/chrome-extension/issues"
+  },
+  "homepage": "https://github.com/spamsafe/chrome-extension#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}
+

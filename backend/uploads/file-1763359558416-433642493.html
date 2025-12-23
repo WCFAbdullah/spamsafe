@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Can PDFs have viruses? Keep your files safe | Adobe Acrobat</title>
+    <link rel="canonical" href="https://www.adobe.com/acrobat/resources/can-pdfs-contain-viruses.html">
+    <meta name="description" content="Can PDFs have viruses? The short answer is yes. Learn how to avoid PDFs containing viruses, Trojans, and more before infecting your computer.">
+    <meta property="og:title" content="Can PDFs have viruses? Keep your files safe | Adobe Acrobat">
+    <meta property="og:description" content="Can PDFs have viruses? The short answer is yes. Learn how to avoid PDFs containing viruses, Trojans, and more before infecting your computer.">
+    <meta property="og:image" content="https://www.adobe.com/acrobat/resources/media_1068b2da08599359e98e4cb221d9b68084dd72bff.jpg?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta property="og:image:secure_url" content="https://www.adobe.com/acrobat/resources/media_1068b2da08599359e98e4cb221d9b68084dd72bff.jpg?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta property="og:image:alt" content="A person sitting at a kitchen island and working on their laptop">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Can PDFs have viruses? Keep your files safe | Adobe Acrobat">
+    <meta name="twitter:description" content="Can PDFs have viruses? The short answer is yes. Learn how to avoid PDFs containing viruses, Trojans, and more before infecting your computer.">
+    <meta name="twitter:image" content="https://www.adobe.com/acrobat/resources/media_1068b2da08599359e98e4cb221d9b68084dd72bff.jpg?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta name="footer" content="global-footer">
+    <meta name="header" content="global-navigation">
+    <meta name="jarvis-chat" content="desktop">
+    <meta name="universal-nav" content="profile, appswitcher, notifications">
+    <meta name="adobe-home-redirect" content="on">
+    <meta name="checkout-workflow-step" content="commitment">
+    <meta name="gnav-source" content="https://main--dc--adobecom.hlx.page/dc-shared/navigation/globalnav/localnav-acrobat">
+    <meta name="footer-source" content="https://main--dc--adobecom.hlx.page/dc-shared/navigation/footer/footer">
+    <meta name="target" content="on">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://acrobat.adobe.com" crossorigin="">
+    <script src="/acrobat/scripts/scripts.js" type="module"></script>
+    <style>body { display: none; }</style>
+    <link rel="icon" href="data:,">
+    <script nomodule src="/acrobat/scripts/fallback.js"></script>
+    <script>
+  window.setLibs = (prodLibs, location = window.location) => {
+    const { hostname, search } = location;
+    if (!/\.hlx\.|\.aem\.|local|stage/.test(hostname)) return prodLibs;
+    const branch = new URLSearchParams(search).get('milolibs') || 'main';
+    if (branch === 'main' && hostname === 'www.stage.adobe.com') return '/libs';
+    if (branch === 'local') return 'http://localhost:6456/libs';
+    const env = hostname.includes('.hlx.') ? 'hlx' : 'aem';
+    return `https://${branch}${branch.includes('--') ? '' : '--milo--adobecom'}.${env}.live/libs`;
+  };
+
+  window.getUnityLibs = (prodLibs = '/unitylibs') => {
+    const { hostname, search } = window.location;
+    if (!/\.hlx\.|\.aem\.|local|stage/.test(hostname)) return prodLibs;
+    const branch = new URLSearchParams(search).get('unitylibs') || 'main';
+    if (branch === 'main' && hostname === 'www.stage.adobe.com') return prodLibs;
+    const env = hostname.includes('.hlx.') ? 'hlx' : 'aem';
+    return `https://${branch}${branch.includes('--')? '' : '--unity--adobecom'}.${env}.live/unitylibs`;
+  }
+
+  window.extractLocalePrefix = (pathname = window.location.pathname) => {
+    const segments = pathname.split('/').filter(Boolean);
+    if (!segments[0] || segments[0] === 'acrobat') {
+      return '';
+    }
+    return `/${segments[0]}`;
+  }
+
+  window.loadLink = (href, options = {}) => {
+    const { as, callback, crossorigin, rel, fetchpriority } = options;
+    let link = document.head.querySelector(`link[href="${href}"]`);
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', rel);
+      if (as) link.setAttribute('as', as);
+      if (crossorigin) link.setAttribute('crossorigin', crossorigin);
+      if (fetchpriority) link.setAttribute('fetchpriority', fetchpriority);
+      link.setAttribute('href', href);
+      if (callback) {
+        link.onload = (e) => callback(e.type);
+        link.onerror = (e) => callback(e.type);
+      }
+      document.head.appendChild(link);
+    } else if (callback) {
+      callback('noop');
+    }
+    return link;
+  }
+
+  const miloLibs = setLibs('/libs');
+  const unityLibs = getUnityLibs();
+  const localePrefix =  extractLocalePrefix();
+
+
+  const preloads = document.querySelector('meta[name="preloads"]')?.content?.split(',').map(x => x.trim().replace('$MILOLIBS', miloLibs).replace('$UNITYLIBS', unityLibs).replace('$LOCALEPREFIX', localePrefix)) || [];
+  preloads.forEach((link) => {
+    if (link.endsWith('.js')) {
+      loadLink(link, { as: 'script', rel: 'preload', crossorigin: 'anonymous' });
+    } else if (link.endsWith('.css')) {
+      loadLink(link, { as: 'style', rel: 'preload' });
+    } else if (/\.(json|html|svg)$/.test(link)) {
+      loadLink(link, { as: 'fetch', rel: 'preload', crossorigin: 'anonymous' });
+    } else if (/\.(png|jpg|jpeg|gif|webp)$/.test(link)) {
+      loadLink(link, { as: 'image', rel: 'preload', fetchpriority: 'high' });
+    }
+  });
+</script>
+  <script >bazadebezolkohpepadr="793537634"</script><script type="text/javascript" src="https://www.adobe.com/akam/13/2f4c6c03"  defer></script></head>
+  <body>
+    <header></header>
+    <main>
+      <div>
+        <div class="breadcrumbs">
+          <div>
+            <div>
+              <ul>
+                <li><a href="https://www.adobe.com">Home</a></li>
+                <li><a href="https://www.adobe.com/acrobat.html">Adobe Acrobat</a></li>
+                <li>Can PDFs contain viruses</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="marquee split one-third dark">
+          <div>
+            <div>#1E1E1E</div>
+          </div>
+          <div>
+            <div>
+              <p>Adobe Acrobat</p>
+              <h1 id="ensure-your-pdf-files-are-safe-from-viruses">Ensure your PDF files are safe from viruses.</h1>
+              <p>Learn how to defend your PDF files from viruses, malware, and bad actors.</p>
+              <p><em><a href="https://www.adobe.com/acrobat.html">Explore Acrobat Studio</a></em></p>
+            </div>
+            <div>
+              <picture>
+                <source type="image/webp" srcset="./media_1aaa82e7a974e5bf358823aedc9752afd6cc0eff5.jpg?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                <source type="image/webp" srcset="./media_1aaa82e7a974e5bf358823aedc9752afd6cc0eff5.jpg?width=750&#x26;format=webply&#x26;optimize=medium">
+                <source type="image/jpeg" srcset="./media_1aaa82e7a974e5bf358823aedc9752afd6cc0eff5.jpg?width=2000&#x26;format=jpg&#x26;optimize=medium" media="(min-width: 600px)">
+                <img loading="lazy" alt="A person sitting at a kitchen island and working on their laptop" src="./media_1aaa82e7a974e5bf358823aedc9752afd6cc0eff5.jpg?width=750&#x26;format=jpg&#x26;optimize=medium" width="640" height="480">
+              </picture>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text static-links s-body unstyled-list">
+          <div>
+            <div>
+              <p><strong>JUMP TO SECTION</strong></p>
+              <ul>
+                <li><a href="#understanding-how-pdfs-can-contain-viruses">How PDFs can contain viruses</a></li>
+                <li><a href="#pdfs-and-viruses">PDFs and viruses</a></li>
+                <li><a href="#how-to-defend-against-pdf-viruses">How to defend against PDF viruses</a></li>
+                <li><a href="#how-to-scan-a-pdf-for-viruses">How to scan a PDF for viruses</a></li>
+                <li><a href="#pdf-documents-and-phishing">PDF documents and phishing</a></li>
+                <li><a href="#stay-safe-with-adobe-acrobat-and-security">Stay safe with Adobe Acrobat and security</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="text inset l-body large">
+          <div>
+            <div>
+              <p><strong>Can PDFs have viruses?</strong></p>
+              <p>Yes, they can. Because PDFs are one of the most universally used file types, hackers and bad actors can find ways to use these normally harmless files — just like dot-com files, JPGs, Gmail, and Bitcoin — to create security threats via malicious code.</p>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>xl spacing, two up</div>
+          </div>
+          <div>
+            <div>layout</div>
+            <div>1 | 2</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text long-form large no-spacing">
+          <div>
+            <div>
+              <h2 id="understanding-how-pdfs-can-contain-viruses">Understanding how PDFs can contain viruses.</h2>
+              <p>Security threats come in a few main varieties. Viruses are programs that might do nothing or change or delete data. Trojans usually gather data on a user or their computer. Malware is usually designed to harm a machine.</p>
+              <p>Viruses, Trojans, and malware have many ways of hiding inside a PDF and often show up in email downloads or attachments like eBooks and other documents. They usually come from unknown or unfamiliar senders.</p>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>xl spacing</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text full-width no-spacing-top xl-spacing-bottom">
+          <div>
+            <div>
+              <picture>
+                <source type="image/webp" srcset="./media_199065c57fc0faf5efa5f287d2ec5df5031ba86e8.jpg?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                <source type="image/webp" srcset="./media_199065c57fc0faf5efa5f287d2ec5df5031ba86e8.jpg?width=750&#x26;format=webply&#x26;optimize=medium">
+                <source type="image/jpeg" srcset="./media_199065c57fc0faf5efa5f287d2ec5df5031ba86e8.jpg?width=2000&#x26;format=jpg&#x26;optimize=medium" media="(min-width: 600px)">
+                <img loading="lazy" alt="Someone checks a pdf at a kitchen counter" src="./media_199065c57fc0faf5efa5f287d2ec5df5031ba86e8.jpg?width=750&#x26;format=jpg&#x26;optimize=medium" width="700" height="400">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form large xl-spacing-bottom">
+          <div>
+            <div>
+              <h2 id="pdfs-and-viruses">PDFs and viruses.</h2>
+              <p>You can defend yourself against viruses and other attacks through best practices, good judgment, and constant vigilance. Protect yourself by learning about the most common issues, including:</p>
+            </div>
+          </div>
+        </div>
+        <div class="text inset l-body no-spacing">
+          <div>
+            <div>
+              <h3 id="javascript">JavaScript</h3>
+              <p>JavaScript is a programming language that supports functionality on the web. Most websites and web browsers have some kind of JavaScript element that’s used to execute code. PDFs, like other file formats, can have hidden JavaScript code that might exploit vulnerabilities in a PDF.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text inset l-body no-spacing">
+          <div>
+            <div>
+              <h3 id="system-commands">System commands</h3>
+              <p>Opening a malicious PDF can launch malware that will start up whatever process the hacker has in mind. That is, by clicking on and opening a PDF or other file, a user also unknowingly starts up a predator program. Such attacks are technically possible today, but less common.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text inset l-body no-spacing">
+          <div>
+            <div>
+              <h3 id="hidden-objects">Hidden objects</h3>
+              <p>Hackers try to circumvent antivirus and anti-malware software. Files and email attachments can have embedded or encrypted objects which prevent detection by cybersecurity measures or users. Usually, these hidden objects are executed when the file that hides them is opened.</p>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>xl spacing</div>
+          </div>
+          <div>
+            <div>background</div>
+            <div>#F5F5F5</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text long-form large xl-spacing-bottom">
+          <div>
+            <div>
+              <h2 id="how-to-defend-against-pdf-viruses">How to defend against PDF viruses.</h2>
+              <p>There are many proactive ways to protect against hacking. Effective ways to defend yourself include:</p>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h3 id="recognizing-phishing-attempts">1. Recognizing phishing attempts.</h3>
+              <p>If you get a suspicious email that says it comes from a trustworthy-seeming organization like a financial institution, don’t engage with it. Reach out to that financial institution directly and ask if that email is real. That way, you can stay protected by never engaging with the email in the first place.</p>
+              <p>It can also be useful to use authentication methods for trusted collaborators and only engage with files that come from trusted sources. Adobe Acrobat Sign includes <a href="https://www.adobe.com/sign/features/signer-identity-authentication.html">a feature for identity authentication</a>.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h3 id="using-a-trusted-pdf-reader">2. Using a trusted PDF reader.</h3>
+              <p>One of the best defenses against PDF viruses is to use trusted software and keep it up to date. There are many PDF viewers, but not all of them are constantly updating to combat bad actors and help protect users. <a href="https://get.adobe.com/reader/">Adobe Acrobat Reader</a> features regular security updates and is the industry standard for viewing and using PDFs.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body no-spacing">
+          <div>
+            <div>
+              <h3 id="running-regular-virus-scans">3. Running regular virus scans.</h3>
+              <p>Most operating systems like Windows and MacOS have built-in antivirus software. Third-party cybersecurity programs are usually redundant, but it’s still a good idea to regularly check your OS antivirus scanner.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>xl spacing</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text full-width no-spacing">
+          <div>
+            <div>
+              <picture>
+                <source type="image/webp" srcset="./media_15e3d06fa038b6406cad07b031c37836bd523e352.jpg?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                <source type="image/webp" srcset="./media_15e3d06fa038b6406cad07b031c37836bd523e352.jpg?width=750&#x26;format=webply&#x26;optimize=medium">
+                <source type="image/jpeg" srcset="./media_15e3d06fa038b6406cad07b031c37836bd523e352.jpg?width=2000&#x26;format=jpg&#x26;optimize=medium" media="(min-width: 600px)">
+                <img loading="lazy" alt="A person standing at a kitchen counter eating from a bowl while reading their tablet" src="./media_15e3d06fa038b6406cad07b031c37836bd523e352.jpg?width=750&#x26;format=jpg&#x26;optimize=medium" width="700" height="400">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>xl spacing</div>
+          </div>
+          <div>
+            <div>background</div>
+            <div>#F5F5F5</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text long-form large xl-spacing-bottom">
+          <div>
+            <div>
+              <h2 id="how-to-scan-a-pdf-for-viruses">How to scan a PDF for viruses.</h2>
+              <p>Checking a PDF for viruses is surprisingly easy, but there are many different ways to go about it. The best thing you can do to avoid problems in the first place is to download files from trusted sources only. But you won’t always know for sure. If you don’t want to risk it, use one of the multiple scanning tools available.</p>
+              <p>You might choose to purchase full-service antivirus software or take advantage of a free tool that operates automatically or manually. You can check your entire computer, multiple files at once, or separate files one at a time. Before you choose a method, consider which option makes the most sense for how many PDFs you need to check and how often.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h3 id="scanning-a-pdf-for-viruses-on-a-mac">Scanning a PDF for viruses on a Mac.</h3>
+              <p>If you are on a Mac operating system, the built-in antivirus technology called XProtect will automatically scan files and block downloads if it finds a threat. However, antivirus software companies argue that with the increased use of Apple technology, this built-in feature may not be able to keep up with advanced threats.</p>
+              <p>You can purchase antivirus software designed for a macOS from brands like McAfee and Norton, or get free file scanning with software such as Bitdefender, Avira, or Avast. These programs can scan the entire computer or they can target specific files. Each program has a simple step-by-step interface.</p>
+              <p>To perform a targeted scan with Avast:</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>1.</strong> Open Avast Antivirus.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>2.</strong> Go to Protection > Virus Scans.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>3.</strong> Click the Targeted Scan tile.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>4.</strong> Select the file you want to scan.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>5.</strong> Click Open.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>6.</strong> Wait for the progress screen to show that the scan is complete.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>7.</strong> Move the detected files to quarantine by hovering the cursor and clicking Resolve.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p>Avira Antivirus has a drag-and-drop feature. To scan a PDF with Avira Antivirus for Mac:</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>1.</strong> Open Avira Antivirus.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>2.</strong> Click Virus Scans.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>3.</strong> Drag and drop the file in the Custom Scan tile.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>Comodo Antivirus also has a drag-and-drop option. Just follow the instructions in the <a href="https://help.comodo.com/uploads/helpers/CIS_Quick_Start_10.0_guide.pdf">Quick Start Guide</a> to install the software.</div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h3 id="scanning-a-pdf-for-viruses-on-a-pc">Scanning a PDF for viruses on a PC.</h3>
+              <p>If you are using Windows 10 or 11, you can scan specific files and folders using Windows Security:</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>1.</strong> Right-click the file or folder.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>2.</strong> Select <strong>Scan with Microsoft Defender</strong>.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>3.</strong> Follow the instructions that appear for <strong>Scan options</strong>.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>To automatically detect threats, <a href="https://support.microsoft.com/en-us/windows/scan-an-item-with-windows-security-d1c8c01d-12ed-e768-cbb8-830ea8ccf8e6">ensure that Microsoft Defender Antivirus is turned on</a>.</div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h2 id="scanning-a-pdf-for-viruses-in-a-hurry">Scanning a PDF for viruses in a hurry.</h2>
+              <p>Many tools work equally well for Mac or PC users. One of the most popular is VirusTotal, which might be the best solution when you’re in a hurry because it doesn’t even require a download or software installation.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>1.</strong> In your internet browser, go to the <a href="https://www.virustotal.com/gui/home/upload">VirusTotal website</a>.</p>
+              <p>
+                <picture>
+                  <source type="image/webp" srcset="./media_1b0a905409c73f8444652b1febfa4c2842113fbfd.png?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                  <source type="image/webp" srcset="./media_1b0a905409c73f8444652b1febfa4c2842113fbfd.png?width=750&#x26;format=webply&#x26;optimize=medium">
+                  <source type="image/png" srcset="./media_1b0a905409c73f8444652b1febfa4c2842113fbfd.png?width=2000&#x26;format=png&#x26;optimize=medium" media="(min-width: 600px)">
+                  <img loading="lazy" alt="The VirusTotal homepage lets you choose a PDF to scan." src="./media_1b0a905409c73f8444652b1febfa4c2842113fbfd.png?width=750&#x26;format=png&#x26;optimize=medium" width="700" height="353">
+                </picture>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>2.</strong> Select the tab for FILE, URL, or SEARCH. The SEARCH option lets you type in a URL, IP address, domain, or file hash.</p>
+              <p>
+                <picture>
+                  <source type="image/webp" srcset="./media_1c4d9532add5a0b278afde9ef8740f71b4454e28f.png?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                  <source type="image/webp" srcset="./media_1c4d9532add5a0b278afde9ef8740f71b4454e28f.png?width=750&#x26;format=webply&#x26;optimize=medium">
+                  <source type="image/png" srcset="./media_1c4d9532add5a0b278afde9ef8740f71b4454e28f.png?width=2000&#x26;format=png&#x26;optimize=medium" media="(min-width: 600px)">
+                  <img loading="lazy" alt="On the VirusTotal website, select the FILE, URL, or SEARCH option." src="./media_1c4d9532add5a0b278afde9ef8740f71b4454e28f.png?width=750&#x26;format=png&#x26;optimize=medium" width="700" height="353">
+                </picture>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>3.</strong> Upload a file, copy and paste a URL, or enter your search terms.</p>
+              <p>
+                <picture>
+                  <source type="image/webp" srcset="./media_1f93c2e3c981fa4cef189e4a78942b64b892aa98f.png?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                  <source type="image/webp" srcset="./media_1f93c2e3c981fa4cef189e4a78942b64b892aa98f.png?width=750&#x26;format=webply&#x26;optimize=medium">
+                  <source type="image/png" srcset="./media_1f93c2e3c981fa4cef189e4a78942b64b892aa98f.png?width=2000&#x26;format=png&#x26;optimize=medium" media="(min-width: 600px)">
+                  <img loading="lazy" alt="On the VirusTotal website, upload a file, copy and paste a URL, or enter your search terms." src="./media_1f93c2e3c981fa4cef189e4a78942b64b892aa98f.png?width=750&#x26;format=png&#x26;optimize=medium" width="700" height="353">
+                </picture>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <p><strong>4.</strong> View results.</p>
+              <p>
+                <picture>
+                  <source type="image/webp" srcset="./media_1cf2dc9e6b556aa8d24680ae5af281fe72e36d04b.png?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                  <source type="image/webp" srcset="./media_1cf2dc9e6b556aa8d24680ae5af281fe72e36d04b.png?width=750&#x26;format=webply&#x26;optimize=medium">
+                  <source type="image/png" srcset="./media_1cf2dc9e6b556aa8d24680ae5af281fe72e36d04b.png?width=2000&#x26;format=png&#x26;optimize=medium" media="(min-width: 600px)">
+                  <img loading="lazy" alt="The VirusTotal website displays the results of a PDF virus scan." src="./media_1cf2dc9e6b556aa8d24680ae5af281fe72e36d04b.png?width=750&#x26;format=png&#x26;optimize=medium" width="700" height="353">
+                </picture>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body no-spacing">
+          <div>
+            <div>
+              <p>The tools and steps suggested here are by no means exhaustive. New tools come and go. It’s worth a bit of searching to try new software, read reviews, and discover which methods work best for you. You will be glad you took the time to check a PDF when you discover that you prevented damage from malware or viruses.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>xl spacing</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text long-form large no-spacing">
+          <div>
+            <div>
+              <h2 id="pdf-documents-and-phishing">PDF documents and phishing.</h2>
+              <p>How do viruses, malware, and other nasty weapons that hackers use actually get on someone’s computer? The answer is a practice called <em>phishing</em>.</p>
+              <p>Phishing is when hackers make their emails appear as if they come from a familiar brand, a government agency, or other benign source. The victim then downloads a file or goes to a website that they think is from a trusted source, but there’s almost always a tell in phishing emails. Something might be slightly off, or it could come from an address that is clearly not correct.</p>
+              <p>So, can PDFs have viruses? They can, and they can look like a suspicious message with an attachment about your car insurance, but you don’t actually have a car. If so, you’re almost certainly looking at a message from a hacker who’s trying to dangle bait in front of you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>xl spacing</div>
+          </div>
+          <div>
+            <div>background</div>
+            <div>#F5F5F5</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text long-form large xl-spacing-top">
+          <div>
+            <div>
+              <h2 id="stay-safe-with-adobe-acrobat-and-security">Stay safe with Adobe Acrobat and security.</h2>
+              <p><a href="https://helpx.adobe.com/acrobat/using/overview-security-acrobat-pdfs.html#overview_of_security_in_acrobat_and_pdfs">Adobe Acrobat</a> and <a href="https://www.adobe.com/trust/document-cloud-security.html">Adobe Document Cloud</a> include security features to make PDFs more secure and reliable.</p>
+              <p>To tap into additional virus and malware protection, you can:</p>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h3 id="configure-acrobat-not-to-launch-non-pdf-attachments-with-external-applications">1. Configure Acrobat not to launch non-PDF attachments with external applications.</h3>
+              <p>Even if you accidentally download a malicious attachment, it’s possible to keep it from launching by default.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h3 id="adjust-or-disable-javascript-in-acrobat-to-further-protect-against-vulnerabilities">2. Adjust or disable JavaScript in Acrobat to further protect against vulnerabilities.</h3>
+              <p>JavaScript code is a common hiding place for viruses. Acrobat allows users to adjust JavaScript behavior so that it executes only within a specific, desired level of security. It is also possible to disable JavaScript altogether, or add restrictions.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body xl-spacing-bottom">
+          <div>
+            <div>
+              <h3 id="use-adobe-cloud-storage-for-your-pdf-storage">3. Use Adobe cloud storage for your PDF storage.</h3>
+              <p><a href="https://www.adobe.com/acrobat/hub/how-to-store-digital-files-more-securely.html">Protect PDFs with secure online storage</a> like Adobe cloud, which uses up-to-date industry-standard security, safeguard documents, and better shield important information from malicious actors.</p>
+              <hr>
+            </div>
+          </div>
+        </div>
+        <div class="text long-form l-body no-spacing">
+          <div>
+            <div>It will always be possible for PDFs, like any other type of document or bit of code, to carry viruses, malware, or tools for hackers. However, by taking these measures to defend yourself and by relying on proven software, you can make it less probable that any attacks succeed.</div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>No spacing</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="share">
+          <div>
+            <div data-valign="middle"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text full-width xl-spacing-bottom no-spacing-top">
+          <div>
+            <div>
+              <h3 id="keep-exploring">Keep exploring</h3>
+            </div>
+          </div>
+        </div>
+        <div class="section-metadata">
+          <div>
+            <div>style</div>
+            <div>No spacing</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p><a href="/dc-shared/fragments/seo-articles/seo-caas-collection">https://main--dc--adobecom.aem.page/dc-shared/fragments/seo-articles/seo-caas-collection</a></p>
+      </div>
+      <div>
+        <p><a href="/dc-shared/fragments/seo-articles/acrobat-color-blade">https://main--dc--adobecom.aem.page/dc-shared/fragments/seo-articles/acrobat-color-blade</a></p>
+      </div>
+      <div>
+        <div class="card-metadata">
+          <div>
+            <div>title</div>
+            <div>Ensure your PDF files are safe from viruses.</div>
+          </div>
+          <div>
+            <div>cardImageAltText</div>
+            <div>A person sitting at a kitchen island and working on their laptop</div>
+          </div>
+          <div>
+            <div>cardImage</div>
+            <div>
+              <picture>
+                <source type="image/webp" srcset="./media_1068b2da08599359e98e4cb221d9b68084dd72bff.jpg?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+                <source type="image/webp" srcset="./media_1068b2da08599359e98e4cb221d9b68084dd72bff.jpg?width=750&#x26;format=webply&#x26;optimize=medium">
+                <source type="image/jpeg" srcset="./media_1068b2da08599359e98e4cb221d9b68084dd72bff.jpg?width=2000&#x26;format=jpg&#x26;optimize=medium" media="(min-width: 600px)">
+                <img loading="lazy" alt="" src="./media_1068b2da08599359e98e4cb221d9b68084dd72bff.jpg?width=750&#x26;format=jpg&#x26;optimize=medium" width="1200" height="800">
+              </picture>
+            </div>
+          </div>
+          <div>
+            <div>Tags</div>
+            <div>caas:content-type/article,caas:business-unit/document-cloud,caas:products/acrobat,caas:topic/password-protect-pdf,caas:topic/frictionless,caas:topic/add-pdf-page-numbers</div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer></footer>
+  <noscript><img src="https://www.adobe.com/akam/13/pixel_2f4c6c03?a=dD1jYjg4ODQ3MDY5YmU1YTBmODZiNWNkZjk5MmQ1OTM0ODhkNjBmMWNkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

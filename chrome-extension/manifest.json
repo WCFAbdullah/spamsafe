@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "SpamSafe PDF Scanner",
+  "version": "1.0.0",
+  "description": "Automatically scans PDF downloads for malicious content and blocks or allows them based on analysis results",
+  "permissions": [
+    "downloads",
+    "downloads.shelf",
+    "storage",
+    "activeTab",
+    "tabs",
+    "declarativeNetRequest",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://localhost:5000/*",
+    "http://localhost:5003/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background-new.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SpamSafe PDF Scanner",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
